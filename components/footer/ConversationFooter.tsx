@@ -1,8 +1,10 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import Link from 'next/link';
 import MagneticButton from '../ui/MagneticButton';
 import TactileBadge from '../ui/TactileBadge';
+import CorporateColophon from './CorporateColophon';
 
 export default function ConversationFooter() {
   const [formData, setFormData] = useState({
@@ -72,7 +74,7 @@ export default function ConversationFooter() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.fullName.trim() || !formData.email.trim()) {
-      setSubmitError('Please provide your name and direct email address.');
+      setSubmitError('Please provide your name and direct corporate email address.');
       return;
     }
 
@@ -102,7 +104,7 @@ export default function ConversationFooter() {
   return (
     <footer
       id="dialogue"
-      className="relative bg-canvas border-t-2 border-ink pt-20 sm:pt-28 pb-20 sm:pb-24 overflow-hidden scroll-mt-12"
+      className="relative bg-canvas border-t-2 border-ink pt-20 sm:pt-28 pb-16 sm:pb-20 overflow-hidden scroll-mt-12"
     >
       <div className="max-w-[1720px] mx-auto px-6 sm:px-12">
         {/* Section Header with Strict Overline Spacing */}
@@ -127,14 +129,12 @@ export default function ConversationFooter() {
           </div>
 
           <div className="max-w-[42ch] text-base sm:text-lg text-ink/80 leading-relaxed font-normal">
-            We don&apos;t employ account executives or use aggressive closing decks. We begin with a
-            rigorous, confidential consultation to evaluate fit and diagnose your strategic friction.
+            We do not employ commissioned sales representatives or generic pitch templates. Every engagement begins with a confidential executive consultation to evaluate strategic fit.
           </div>
         </div>
 
         {/* Elite Minimalist Contact Grid */}
         <div className="my-16 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          
           {/* Left Column: Bespoke Editorial Inquiry Form */}
           <div
             ref={terminalRef}
@@ -149,10 +149,10 @@ export default function ConversationFooter() {
               <div className="flex items-center gap-2.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-cobalt animate-ping" />
                 <span className="font-mono text-xs font-bold text-ink uppercase tracking-wider">
-                  CONFIDENTIAL INQUIRY DESK
+                  CONFIDENTIAL EXECUTIVE INTAKE DESK
                 </span>
               </div>
-              <span className="micro-tag text-stone">SUPABASE ENCRYPTED</span>
+              <span className="micro-tag text-stone">TLS 1.3 // AES-256 ENCRYPTED</span>
             </div>
 
             {isSubmitted ? (
@@ -161,20 +161,19 @@ export default function ConversationFooter() {
                   INQUIRY REGISTERED
                 </div>
                 <p className="text-base font-sans mb-4 text-canvas/95 leading-relaxed">
-                  Thank you, {formData.fullName}. Your brief has been securely logged into our atelier database.
+                  Thank you, {formData.fullName}. Your brief has been securely recorded in our executive client registry.
                 </p>
                 <div className="text-xs font-mono opacity-90 pt-3 border-t border-canvas/20">
-                  Lisa and our managing partners will review your brand context and reach out via {formData.email} within 24 hours.
+                  Lisa and our managing partners will review your organizational context and respond via {formData.email} within one business day.
                 </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-                
                 {/* 2-Column Inputs for Name & Company */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
                     <label className="block font-mono text-[10px] uppercase tracking-wider text-stone font-bold mb-2">
-                      01 // YOUR NAME <span className="text-cobalt">*</span>
+                      01 // FULL NAME <span className="text-cobalt">*</span>
                     </label>
                     <input
                       ref={nameInputRef}
@@ -190,14 +189,14 @@ export default function ConversationFooter() {
 
                   <div>
                     <label className="block font-mono text-[10px] uppercase tracking-wider text-stone font-bold mb-2">
-                      02 // COMPANY / VENTURE
+                      02 // ORGANIZATION / ENTITY
                     </label>
                     <input
                       type="text"
                       name="company"
                       value={formData.company}
                       onChange={handleChange}
-                      placeholder="e.g. Aether Dynamics"
+                      placeholder="e.g. Aether Dynamics Inc."
                       className="w-full px-4 py-3.5 bg-canvas border border-ink text-ink font-sans text-sm focus:outline-none focus:ring-2 focus:ring-cobalt placeholder:text-stone/40"
                     />
                   </div>
@@ -207,7 +206,7 @@ export default function ConversationFooter() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
                     <label className="block font-mono text-[10px] uppercase tracking-wider text-stone font-bold mb-2">
-                      03 // WORK EMAIL <span className="text-cobalt">*</span>
+                      03 // CORPORATE EMAIL <span className="text-cobalt">*</span>
                     </label>
                     <input
                       type="email"
@@ -222,7 +221,7 @@ export default function ConversationFooter() {
 
                   <div>
                     <label className="block font-mono text-[10px] uppercase tracking-wider text-stone font-bold mb-2">
-                      04 // PHONE (OPTIONAL)
+                      04 // DIRECT TELEPHONE (OPTIONAL)
                     </label>
                     <input
                       type="tel"
@@ -238,14 +237,14 @@ export default function ConversationFooter() {
                 {/* Message Field */}
                 <div>
                   <label className="block font-mono text-[10px] uppercase tracking-wider text-stone font-bold mb-2">
-                    05 // BRAND AMBITION & CONTEXT
+                    05 // STRATEGIC MANDATE &amp; TIMELINE
                   </label>
                   <textarea
                     rows={4}
                     name="message"
                     value={formData.message}
                     onChange={handleChange}
-                    placeholder="Describe your current strategic inflection point, category repositioning, or brand timeline..."
+                    placeholder="Outline your current strategic inflection point, market repositioning objectives, or institutional timeline..."
                     className="w-full px-4 py-3.5 bg-canvas border border-ink text-ink font-sans text-sm focus:outline-none focus:ring-2 focus:ring-cobalt placeholder:text-stone/40 resize-none leading-relaxed"
                   />
                 </div>
@@ -257,44 +256,55 @@ export default function ConversationFooter() {
                 )}
 
                 {/* Submit Row */}
-                <div className="pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                   <MagneticButton
                     variant="primary"
                     className="py-4 px-8 text-xs w-full sm:w-auto"
                   >
-                    {isSubmitting ? 'TRANSMITTING INQUIRY...' : 'SEND CONFIDENTIAL INQUIRY →'}
+                    {isSubmitting ? 'TRANSMITTING BRIEF...' : 'SUBMIT CONFIDENTIAL BRIEF →'}
                   </MagneticButton>
 
                   <span className="font-mono text-[10px] text-stone">
-                    • ZERO SALES PITCHES • DIRECT STRATEGIST REVIEW
+                    • DIRECT PARTNER REVIEW • 1 BUSINESS DAY SLA
                   </span>
                 </div>
 
+                {/* Statutory Privacy & Terms Consent Notice */}
+                <p className="text-[11px] font-sans text-stone-dark leading-relaxed">
+                  By submitting this brief, you confirm that your inquiry is governed by our{' '}
+                  <Link href="/privacy" className="text-cobalt font-medium underline hover:text-ink">
+                    Global Privacy Policy
+                  </Link>{' '}
+                  and{' '}
+                  <Link href="/terms" className="text-cobalt font-medium underline hover:text-ink">
+                    Terms of Service
+                  </Link>
+                  . All prospective client disclosures are treated as strictly confidential.
+                </p>
               </form>
             )}
 
-            {/* Bottom Non-Disclosure Note */}
+            {/* Bottom Non-Disclosure & Security Governance Note */}
             <div className="mt-8 pt-6 border-t border-[#D1CBD0]/60 flex flex-wrap items-center justify-between gap-4 text-[10px] font-mono text-stone">
-              <span>• STRICT NON-DISCLOSURE PLEDGE</span>
-              <span>• PERSISTED IN SUPABASE DATABASE</span>
-              <span>• 24-HOUR STRATEGIC TURNAROUND</span>
+              <span>• MUTUAL NON-DISCLOSURE COVENANT</span>
+              <span>• SOC 2 TYPE II CLOUD INFRASTRUCTURE</span>
+              <span>• DENVER HQ EXECUTIVE INTAKE</span>
             </div>
           </div>
 
           {/* Right Column: Studio Coordinates, Live Clocks & Direct Lisa Contact */}
           <div className="lg:col-span-5 flex flex-col gap-6">
-            
             {/* Global Studio Live Clocks with Denver Colorado */}
             <div className="bg-canvas border-2 border-ink p-6 sm:p-8 shadow-tactile-sm">
-              <div className="micro-tag text-stone mb-4">ACTIVE ATELIERS & LOCAL TELEMETRY</div>
+              <div className="micro-tag text-stone mb-4">GLOBAL OPERATIONS &amp; LOCAL TELEMETRY</div>
               <div className="grid grid-cols-3 gap-3 border-t border-[#D1CBD0] pt-5">
                 <div>
-                  <div className="text-[10px] font-mono text-stone">DENVER // HQ</div>
+                  <div className="text-[10px] font-mono text-stone">DENVER // U.S. HQ</div>
                   <div className="font-display text-2xl sm:text-3xl font-bold text-ink mt-1">
                     {times.denver || '10:23'}
                   </div>
                   <div className="text-[9px] font-mono text-cobalt font-semibold mt-0.5">
-                    COLORADO
+                    COLORADO, USA
                   </div>
                 </div>
 
@@ -304,7 +314,7 @@ export default function ConversationFooter() {
                     {times.nyc || '12:23'}
                   </div>
                   <div className="text-[9px] font-mono text-stone mt-0.5">
-                    EAST COAST
+                    EAST COAST DESK
                   </div>
                 </div>
 
@@ -314,7 +324,7 @@ export default function ConversationFooter() {
                     {times.ldn || '17:23'}
                   </div>
                   <div className="text-[9px] font-mono text-stone mt-0.5">
-                    STRATEGY HUB
+                    EMEA LIAISON
                   </div>
                 </div>
               </div>
@@ -323,44 +333,44 @@ export default function ConversationFooter() {
             {/* Interactive Tactile Badge */}
             <div className="flex justify-start">
               <TactileBadge
-                label="NO TRANSACTIONAL SLOP"
-                sublabel="TRIPLE MOTIVE PHILOSOPHY"
+                label="ZERO TRANSACTIONAL NOISE"
+                sublabel="TRIPLE MOTIVE GOVERNANCE"
                 variant="ink"
               />
             </div>
 
             {/* Studio Contact Metadata with Lisa Direct Credentials */}
-            <div className="bg-canvas-muted border border-[#D1CBD0] p-6 sm:p-8 text-xs font-mono text-stone space-y-3">
-              <div className="text-ink font-bold uppercase tracking-wider">DIRECT COMMUNICATIONS:</div>
-              <div>Inquiries: <a href="mailto:lisa@triplemotive.net" className="text-cobalt font-semibold select-all hover:underline">lisa@triplemotive.net</a></div>
-              <div>Direct Phone: <a href="tel:+13032422757" className="text-ink font-semibold select-all hover:text-cobalt">+1 (303) 242-2757</a></div>
-              <div>Headquarters: <span className="text-stone">Denver, Colorado &middot; New York &middot; London</span></div>
-              <div className="pt-2 text-[10px] text-stone/80">
-                All communications are protected under our mutual non-disclosure covenant.
+            <div className="bg-canvas-muted border border-[#D1CBD0] p-6 sm:p-8 text-xs font-mono text-stone-dark space-y-3">
+              <div className="text-ink font-bold uppercase tracking-wider">CORPORATE COMMUNICATIONS:</div>
+              <div>
+                Executive Desk:{' '}
+                <a href="mailto:lisa@triplemotive.net" className="text-cobalt font-semibold select-all hover:underline">
+                  lisa@triplemotive.net
+                </a>
+              </div>
+              <div>
+                Direct Telephone:{' '}
+                <a href="tel:+13032422757" className="text-ink font-semibold select-all hover:text-cobalt">
+                  +1 (303) 242-2757
+                </a>
+              </div>
+              <div>
+                Headquarters:{' '}
+                <span className="text-ink">Denver, Colorado, United States</span>
+              </div>
+              <div>
+                Regional Desks:{' '}
+                <span className="text-stone">New York, NY &middot; London, United Kingdom</span>
+              </div>
+              <div className="pt-2 border-t border-[#D1CBD0]/80 text-[10px] text-stone">
+                All pre-engagement briefings are protected under our standard mutual non-disclosure standard.
               </div>
             </div>
-
           </div>
         </div>
 
-        {/* Editorial Colophon */}
-        <div className="pt-12 border-t border-[#D1CBD0] flex flex-col md:flex-row items-center justify-between gap-6 text-xs font-mono text-stone">
-          <div>
-            © {new Date().getFullYear()} TRIPLE MOTIVE STRATEGY ATELIER. ALL RIGHTS RESERVED.
-          </div>
-
-          <div className="flex items-center gap-6">
-            <a href="mailto:lisa@triplemotive.net" className="hover:text-ink transition-colors">
-              lisa@triplemotive.net
-            </a>
-            <span>•</span>
-            <a href="tel:+13032422757" className="hover:text-ink transition-colors">
-              +1 (303) 242-2757
-            </a>
-            <span>•</span>
-            <span className="text-cobalt font-semibold">DENVER &middot; NYC &middot; LDN</span>
-          </div>
-        </div>
+        {/* Full Institutional Directory & Legal Colophon */}
+        <CorporateColophon />
       </div>
     </footer>
   );

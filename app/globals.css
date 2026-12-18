@@ -127,3 +127,15 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Archival Legal & Corporate Print Formatting */
+@media print {
+  html,
+  body {
+    background-color: #ffffff !important;
+    color: #111111 !important;
+  }
+  .editorial-grain {
+    display: none !important;
+  }
+}

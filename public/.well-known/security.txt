@@ -1,0 +1,5 @@
+Contact: mailto:lisa@triplemotive.net
+Preferred-Languages: en
+Canonical: https://triplemotive.net/.well-known/security.txt
+Policy: https://triplemotive.net/terms
+Expires: 2027-12-31T23:59:59.000Z

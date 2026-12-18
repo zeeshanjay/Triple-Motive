@@ -79,7 +79,7 @@ const PILLARS: Pillar[] = [
       'Community Rituals & Private Salon Programming',
       'Organic Amplification & Content Sprints',
     ],
-    diagnosticQuery: 'Are you buying empty impressions, or are people tattooing your ideas onto their own work?',
+    diagnosticQuery: 'Are you buying transient impressions, or are leaders anchoring your thesis into their own strategic convictions?',
     strategicOutcome: 'Decentralized organic word-of-mouth engine delivering negative blended CAC growth.',
     svgIcon: (
       <svg viewBox="0 0 48 48" fill="none" className="w-12 h-12 stroke-current stroke-[1.5]">
@@ -98,7 +98,7 @@ const PILLARS: Pillar[] = [
     title: 'Digital Experience (Web/SEO)',
     subtitle: 'THE TACTILE INTERFACE & CONVERSION',
     corePhilosophy:
-      'The web is your flagship digital flagship. We design and build visceral, ultra-fast, bespoke interactive experiences that marry editorial beauty with algorithmic semantic search optimization, turning curious explorers into high-conviction partners.',
+      'Your web presence is your sovereign digital flagship. We design and engineer high-availability, bespoke interactive experiences that unite editorial authority with semantic search architecture, converting institutional evaluators into long-term partners.',
     deliverables: [
       'Bespoke Interactive Next.js Architecture',
       'Real-Time 3D & Spatial Shaders (R3F/WebGL)',
